@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropout Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="marquee">
+    <p>Predict your risk of dropping out and take preventive action! &nbsp;&nbsp;&nbsp;</p>
+</div>
+
+<div class="form-container">
+    <h2>Dropout Predictor</h2>
+    <form method="POST">
+        <input type="text" name="attendance" placeholder="Attendance (%)" required>
+        <input type="text" name="grades" placeholder="Grades (%)" required>
+        <input type="text" name="participation" placeholder="Participation (0-10)" required>
+        <select name="financial_issue">
+            <option value="No">Financial Issue: No</option>
+            <option value="Yes">Financial Issue: Yes</option>
+        </select>
+        <select name="family_support">
+            <option value="Good">Family Support: Good</option>
+            <option value="Poor">Family Support: Poor</option>
+        </select>
+        <select name="health_issue">
+            <option value="No">Health Issue: No</option>
+            <option value="Yes">Health Issue: Yes</option>
+        </select>
+        <input type="submit" value="Predict Risk">
+    </form>
+
+    {% if risk %}
+        <h3 style="margin-top:20px;">Risk Level: {{ risk }}</h3>
+        <ul>
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <p style="text-align:center; margin-top:10px;">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </p>
+</div>
+
+</body>
+</html>
